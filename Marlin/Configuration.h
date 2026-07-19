@@ -69,7 +69,7 @@
 // @section info
 
 // Author info of this build printed to the host during boot and M115
-#define STRING_CONFIG_H_AUTHOR "(David, RAMPS 1.4 config+LCD v2.0.1, April 2021)" // Who made the changes.
+#define STRING_CONFIG_H_AUTHOR "(David, RAMPS 1.4 config+LCD v2.0.1, 129 April 2021)" // Who made the changes.
 //#define CUSTOM_VERSION_FILE Version.h // Path from the root directory (no quotes)
 
 /**
@@ -804,7 +804,9 @@
  *                                      X, Y, Z, E0 [, E1[, E2...]]
  */
 //#define DEFAULT_AXIS_STEPS_PER_UNIT   { 80, 80, 400, 500 }
-#define DEFAULT_AXIS_STEPS_PER_UNIT   {31.5,31.75,1300,438}  // DAV Settings after 2nd calibration run (Assuming Extruder feed is input size @3mm, not exit @0.34mm
+//#define DEFAULT_AXIS_STEPS_PER_UNIT   {31.5,31.75,1300,438}  // DAV Settings after 2nd calibration run (Assuming Extruder feed is input size @3mm, not exit @0.34mm)
+#define DEFAULT_AXIS_STEPS_PER_UNIT   {31.5,31.5,1300,438} // DAV 31.5 Appears correct for X & Y for: 5.08mm belt pitch, 10 tooth pully. 1/8 microstep, 200 pulse/rev motor
+//#define DEFAULT_AXIS_STEPS_PER_UNIT   {31.75,31.75,1300,438} // but 31.75 seems better heuristically - ABS shrinkage!? DAV 19APR2021
 
 /**
  * Default Max Feed Rate (mm/s)
@@ -1059,7 +1061,7 @@
  *     O-- FRONT --+
  */
 //#define NOZZLE_TO_PROBE_OFFSET { 10, 10, 0 }
-#define NOZZLE_TO_PROBE_OFFSET { 33, 0, -1.05 } // DAV
+#define NOZZLE_TO_PROBE_OFFSET { 33, 0, -1.40 } // DAV
 
 // Most probes should stay away from the edges of the bed, but
 // with NOZZLE_AS_PROBE this can be negative for a wider probing area.
@@ -1112,6 +1114,8 @@
  */
 //#define MULTIPLE_PROBING 2
 //#define EXTRA_PROBING    1
+#define MULTIPLE_PROBING 2
+#define EXTRA_PROBING    1
 
 /**
  * Z probes require clearance when deploying, stowing, and moving between
@@ -1139,7 +1143,7 @@
 #define Z_PROBE_OFFSET_RANGE_MAX 20
 
 // Enable the M48 repeatability test to test probe accuracy
-//#define Z_MIN_PROBE_REPEATABILITY_TEST
+#define Z_MIN_PROBE_REPEATABILITY_TEST
 
 // Before deploy/stow pause for user confirmation
 //#define PAUSE_BEFORE_DEPLOY_STOW
@@ -1980,7 +1984,7 @@
 //
 //  Set this option if CLOCKWISE causes values to DECREASE
 //
-//#define REVERSE_ENCODER_DIRECTION
+#define REVERSE_ENCODER_DIRECTION
 
 //
 // This option reverses the encoder direction for navigating LCD menus.
